@@ -1,0 +1,7 @@
+build/
+models/
+certs/
+__pycache__/
+*.egg-info/
+qwen4_duplex/static/vad/
+eval/out/

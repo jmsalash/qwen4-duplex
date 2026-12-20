@@ -1,0 +1,20 @@
+From: qwen4-duplex
+Subject: [PATCH] mtmd: frame-stack padding for non-power-of-two strides
+
+GGML_PAD rounds up with a bit mask, which is only correct for power-of-two values. Ultravox with a
+Whisper-large encoder stacks 8 frames of 1280 (stride 10240), so the padded length was wrong and llama.cpp aborted
+("expected output 188 tokens, got 187").
+---
+diff --git a/tools/mtmd/mtmd-graph.cpp b/tools/mtmd/mtmd-graph.cpp
+index d46971dff..5b89ed3e4 100644
+--- a/tools/mtmd/mtmd-graph.cpp
++++ b/tools/mtmd/mtmd-graph.cpp
+@@ -688,7 +688,7 @@ ggml_tensor * mtmd_graph::build_stack(ggml_tensor * cur, int32_t stack_factor, i
+     int64_t stride = n_embed * stack_factor;
+ 
+     // Calculate padded length
+-    int64_t padded_len = GGML_PAD(total_elements, stride);
++    int64_t padded_len = (total_elements + stride - 1) / stride * stride; // GGML_PAD needs a power-of-two stride
+     int64_t pad = padded_len - total_elements;
+ 
+     if (pad > 0) {

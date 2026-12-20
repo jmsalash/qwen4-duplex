@@ -1,0 +1,82 @@
+[
+ {
+  "i": 0,
+  "ref": "Hi! I'm Clip, your local assistant. What can I do for you today?",
+  "hyp": "Hi, I'm Clap, your local assistant. What can I do for you today?",
+  "wer": 0.077,
+  "gen_s": 10.26,
+  "audio_s": 4.4
+ },
+ {
+  "i": 1,
+  "ref": "Sure, I've added the dentist appointment to your calendar for Thursday at ten thirty.",
+  "hyp": "Sure, I've added the dentist appointment to your calendar for Thera's Therat and 1030D.",
+  "wer": 0.286,
+  "gen_s": 12.69,
+  "audio_s": 5.44
+ },
+ {
+  "i": 2,
+  "ref": "The weather in Paris tomorrow looks mild, around eighteen degrees with a chance of rain in the afternoon.",
+  "hyp": "The weather in Peres Moro looks mild, around hyphron degrees with a chance of rain in the afternoon.",
+  "wer": 0.167,
+  "gen_s": 12.45,
+  "audio_s": 5.52
+ },
+ {
+  "i": 3,
+  "ref": "I found three flights under two hundred euros. The cheapest one leaves at seven fifteen in the morning.",
+  "hyp": "I found 3 flights under 200 arrows, the cheapest 1 leaves at 7 finchion in the morning",
+  "wer": 0.389,
+  "gen_s": 10.53,
+  "audio_s": 5.2
+ },
+ {
+  "i": 4,
+  "ref": "Give me a second while I check your email for anything from the university.",
+  "hyp": "Give me a second while I check your email for anything from the university.",
+  "wer": 0.0,
+  "gen_s": 7.55,
+  "audio_s": 3.92
+ },
+ {
+  "i": 5,
+  "ref": "Done! The report is saved as a PDF, and I've sent you a copy on Telegram.",
+  "hyp": "Done! The report is saved as repeated, and I've sent you a copy on Timmermole.",
+  "wer": 0.188,
+  "gen_s": 7.92,
+  "audio_s": 4.64
+ },
+ {
+  "i": 6,
+  "ref": "Hmm, that website is asking for a payment, so I'll stop here and let you confirm it yourself.",
+  "hyp": "Haim that website is asking for a payment, so I'll stop here and let you confirm it yourself.",
+  "wer": 0.056,
+  "gen_s": 8.48,
+  "audio_s": 5.28
+ },
+ {
+  "i": 7,
+  "ref": "By the way, the price of the headphones you were watching dropped to seventy nine euros.",
+  "hyp": "By the way, the price of the fetch of the Chudvoyn Voixing dropped to $7.99.",
+  "wer": 0.5,
+  "gen_s": 7.73,
+  "audio_s": 4.96
+ },
+ {
+  "i": 8,
+  "ref": "Quantum computers use qubits, which can be in a superposition of zero and one at the same time.",
+  "hyp": "Quantum and computers use quilt widgets, which can be in a superposition of 0 and 1 at the same time.",
+  "wer": 0.278,
+  "gen_s": 8.99,
+  "audio_s": 5.76
+ },
+ {
+  "i": 9,
+  "ref": "Sorry, I didn't catch that. Could you say it again?",
+  "hyp": "Sorry, I didn't catch that could you say it again.",
+  "wer": 0.0,
+  "gen_s": 5.65,
+  "audio_s": 3.2
+ }
+]

@@ -1,0 +1,58 @@
+From: qwen4-duplex
+Subject: [PATCH] mtmd: trim Ultravox audio embeddings to the real clip length
+
+llama.cpp encodes a full 30-second Whisper window. Ultravox projectors are trained on embeddings trimmed to the
+real clip length, so the padding positions (encoded silence) are dropped: ceil(ceil(frames / 2) / stack_factor)
+tokens per window. Assumes one audio item per request.
+---
+diff --git a/tools/mtmd/mtmd.cpp b/tools/mtmd/mtmd.cpp
+index f9dbfad28..2a53ea77a 100644
+--- a/tools/mtmd/mtmd.cpp
++++ b/tools/mtmd/mtmd.cpp
+@@ -2282,6 +2282,7 @@ struct mtmd_tokenizer {
+ 
+             // preprocess audio
+             auto source = std::make_shared<mtmd_audio_preproc_out>();
++            size_t n_clip_samples = 0; // real samples of the clip (0 for a placeholder)
+             {
+                 std::vector<float> dummy;
+                 const float * samples = nullptr;
+@@ -2303,6 +2304,7 @@ struct mtmd_tokenizer {
+ 
+                     samples = (const float *)buf.data();
+                     n_samples = buf.size() / sizeof(float);
++                    n_clip_samples = n_samples;
+                 }
+                 if (!ctx->audio_preproc) {
+                     LOG_ERR("%s: this model takes audio input only via mtmd_audio_stream\n", __func__);
+@@ -2361,6 +2363,16 @@ struct mtmd_tokenizer {
+                 if (ctx->ctx_a->model.proj_type == PROJECTOR_TYPE_FISH_RT_A) {
+                     n_tokens = mtmd_graph_fish_rt_a::n_tokens(n_tokens);
+                 }
++                if (ctx->ctx_a->model.proj_type == PROJECTOR_TYPE_ULTRAVOX && n_clip_samples > 0) {
++                    // Ultravox trains on embeddings trimmed to the real clip length; the window is padded to 30 s
++                    // with silence, so drop the padding positions: ceil(ceil(frames / 2) / stack_factor)
++                    const int64_t win    = 3000; // mel frames per Whisper window
++                    const int64_t hop    = std::max(1, ctx->ctx_a->model.hparams.audio_hop_len);
++                    const int64_t stack  = std::max(1, ctx->ctx_a->model.hparams.proj_stack_factor);
++                    const int64_t frames = std::min(win, std::max<int64_t>(0, (int64_t) (n_clip_samples / hop) - (int64_t) i * win));
++                    const int64_t enc    = frames > 0 ? (frames - 1) / 2 + 1 : 0;
++                    n_tokens = std::min(n_tokens, (size_t) std::max<int64_t>(1, (enc + stack - 1) / stack));
++                }
+ 
+                 mtmd_image_f32_batch batch_f32;
+                 batch_f32.is_audio = true;
+@@ -2887,8 +2899,12 @@ static int32_t mtmd_encode_chunk_impl(mtmd_context * ctx, const mtmd_input_chunk
+         const size_t n_tokens = chunk->tokens_audio->n_tokens;
+         const size_t n_embd_a = ctx->ctx_a->model.n_mmproj_embd();
+         const size_t n_embd_out = ctx->n_embd_out();
+-        out_embd.resize(n_tokens * n_embd_a);
++        const auto & a_entries = chunk->tokens_audio->batch_f32.entries;
++        const size_t n_rows = ctx->ctx_a->model.proj_type == PROJECTOR_TYPE_ULTRAVOX && a_entries.size() == 1
++                            ? std::max<size_t>(n_tokens, ctx->ctx_a->model.n_output_tokens(&a_entries[0])) : n_tokens;
++        out_embd.resize(n_rows * n_embd_a);
+         bool ok = mtmd_audio_batch_encode(ctx, chunk->tokens_audio->batch_f32, chunk->tokens_audio->source.get(), chunk->tokens_audio->source_idx, out_embd);
++        out_embd.resize(n_tokens * n_embd_a); // Ultravox: drop the trimmed padding rows
+         if (ok && n_embd_out != n_embd_a) {
+             mtmd_audio_embd_pad_rows(out_embd, n_tokens, n_embd_a, n_embd_out);
+         }

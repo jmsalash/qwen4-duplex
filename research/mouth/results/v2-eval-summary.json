@@ -1,0 +1,16 @@
+{
+ "base": {
+  "WER_%": 4.2,
+  "sim_mean": 0.9783,
+  "sim_min": 0.9628,
+  "runaways": 0,
+  "sec_total": 170.9
+ },
+ "v2": {
+  "WER_%": 4.58,
+  "sim_mean": 0.9736,
+  "sim_min": 0.9439,
+  "runaways": 0,
+  "sec_total": 162.3
+ }
+}

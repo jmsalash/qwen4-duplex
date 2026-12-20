@@ -1,0 +1,23 @@
+From: qwen4-duplex
+Subject: [PATCH] qwen4exp: embeddings output is the full hyper-connection residual
+
+n_embd_out() is the hc-wide residual (n_embd*hc, what the MTP head reads), so with embeddings enabled the output
+must be that tensor, not the n_embd-wide mixer output (reading n_embd_out values from it overflows). Used to
+extract Qwen4 hidden states for the v2 mouth experiment.
+---
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index c907e0f37..582263101 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -595,6 +595,11 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+ 
+     cb(cur, "result_norm", -1);
+     res->t_embd = cur;
++    if (cparams.embeddings) {
++        // n_embd_out() is the hc-wide residual (n_embd*hc, what the MTP head reads), so embedding outputs
++        // must be that tensor, not the n_embd-wide mixer output (reading n_embd_out from it overflows)
++        res->t_embd = ggml_reshape_2d(ctx0, res_hc, n_embd*hc, res_hc->ne[2]);
++    }
+ 
+     cur = build_lora_mm(model.output, cur);
+     cb(cur, "result_output", -1);

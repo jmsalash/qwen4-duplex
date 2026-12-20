@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen4-duplex"
+version = "0.1.0"
+description = "Full-duplex speech-to-speech with Qwen4 (Ultravox ears) and Qwen3-TTS, served by llama.cpp"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9"]
+
+[project.scripts]
+qwen4-duplex = "qwen4_duplex.server:main"
+
+[tool.setuptools]
+packages = ["qwen4_duplex"]
+
+[tool.setuptools.package-data]
+qwen4_duplex = ["static/*"]

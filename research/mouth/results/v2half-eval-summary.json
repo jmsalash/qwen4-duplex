@@ -1,0 +1,9 @@
+{
+ "v2half": {
+  "WER_%": 4.58,
+  "sim_mean": 0.9772,
+  "sim_min": 0.9573,
+  "runaways": 0,
+  "sec_total": 81.5
+ }
+}

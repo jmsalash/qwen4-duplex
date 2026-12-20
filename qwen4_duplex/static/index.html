@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qwen4-duplex</title>
+<style>
+  :root { --bg:#f4f2ec; --panel:#fbfaf7; --ink:#1d2127; --muted:#6a6f77; --line:#1d21271a; --accent:#3a6ad6;
+    --card:#fff; --warn:#d8453b; --ok:#2f9e6a; --shadow:0 1px 2px #0000000f, 0 4px 14px #00000012; --ease:cubic-bezier(.2,.8,.2,1); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141619; --panel:#1a1d21; --ink:#e9e7e2; --muted:#9a9fa7;
+    --line:#ffffff17; --card:#22262b; --accent:#6b93ee; --shadow:0 1px 2px #0006, 0 6px 18px #0005; } }
+  * { box-sizing:border-box; } html, body { height:100%; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink);
+    display:flex; flex-direction:column; overflow:hidden; }
+  button, input, select { font:inherit; color:inherit; }
+  header { flex:none; height:54px; display:flex; align-items:center; gap:12px; padding:0 18px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:16px; margin:0; font-weight:650; } header small { color:var(--muted); font-weight:400; margin-left:6px; }
+  .ctl { margin-left:auto; display:flex; gap:10px; align-items:center; font-size:14px; color:var(--muted); }
+  select, .btn { height:32px; border-radius:9px; border:1px solid var(--line); background:var(--card); padding:0 10px; cursor:pointer; }
+  header h1, .ctl label { white-space:nowrap; } .ctl label { display:flex; align-items:center; gap:5px; }
+  @media (max-width: 560px) { header { padding:0 12px; gap:8px; } header small { display:none; } .hf { display:none; } .ctl { gap:6px; } select { max-width:84px; padding:0 6px; } header h1 { font-size:15px; } .btn { padding:0 8px; } }
+  main { flex:1; min-height:0; width:100%; max-width:760px; margin:0 auto; display:flex; flex-direction:column; }
+  #stage { flex:none; display:flex; flex-direction:column; align-items:center; gap:12px; padding:22px 16px 8px; }
+  #orb { width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), var(--muted);
+    box-shadow:0 0 0 0 transparent; transition:background .5s var(--ease), box-shadow .3s var(--ease); }
+  body.listening #orb { background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), var(--warn); }
+  body.speaking #orb { background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), var(--ok); }
+  body.thinking #orb, body.working #orb { background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), var(--accent); animation:breathe 1.4s ease-in-out infinite; }
+  body.idle #orb { background:radial-gradient(circle at 35% 30%, #fff8, transparent 55%), color-mix(in srgb, var(--accent) 55%, var(--muted)); }
+  @keyframes breathe { 50% { transform:scale(.94); } }
+  #status { color:var(--muted); font-size:14px; min-height:1.5em; text-align:center; }
+  #talk { min-width:180px; height:48px; border-radius:24px; border:0; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; box-shadow:var(--shadow); touch-action:none; }
+  body.muted #talk { background:#80848b; } body.listening #talk { background:var(--warn); }
+  #log { flex:1; min-height:0; overflow-y:auto; padding:12px 16px; display:flex; flex-direction:column; gap:10px; }
+  #log:empty::before { content:"Press Start, allow the microphone and just talk. You can interrupt it at any time."; color:var(--muted); margin:auto; text-align:center; font-size:14px; max-width:340px; }
+  .msg { padding:9px 13px; border-radius:15px; max-width:85%; background:var(--card); box-shadow:var(--shadow); white-space:pre-wrap; animation:rise .3s var(--ease); }
+  .user { align-self:flex-end; background:color-mix(in srgb, var(--accent) 14%, var(--card)); }
+  .bot { align-self:flex-start; } .note { align-self:center; background:none; box-shadow:none; color:var(--muted); font-size:13px; }
+  .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+  @keyframes rise { from { opacity:0; transform:translateY(6px); } }
+  form { flex:none; margin:6px 16px 16px; display:flex; gap:6px; padding:5px; border-radius:16px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); }
+  form input { flex:1; min-width:0; border:0; outline:0; background:none; padding:8px; }
+  form button { border:0; border-radius:12px; padding:0 16px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body class="muted">
+<header>
+  <h1>qwen4-duplex <small>speech-to-speech with Qwen4</small></h1>
+  <div class="ctl">
+    <label title="Hands-free: just talk. Off: hold the button to talk."><input type="checkbox" id="handsfree" checked> <span class="hf">hands-free</span></label>
+    <select id="sens" title="Microphone sensitivity"><option value="low">noisy room</option><option value="normal" selected>normal</option><option value="high">quiet room</option></select>
+    <button class="btn" id="reset" title="Forget the conversation">New</button>
+  </div>
+</header>
+<main>
+  <div id="stage"><div id="orb"></div><div id="status">Press Start and allow the microphone.</div><button id="talk">Start</button></div>
+  <div id="log"></div>
+  <form id="typed"><input id="txt" placeholder="…or type" autocomplete="off"><button>Send</button></form>
+</main>
+<script src="/static/duplex.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const session = localStorage.duplexSession || (localStorage.duplexSession = Math.random().toString(36).slice(2));
+const add = (cls, text) => { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  $('#log').appendChild(d); $('#log').scrollTop = $('#log').scrollHeight; return d; };
+const dx = Duplex({
+  session,
+  onState: s => { document.body.className = s; },
+  onStatus: t => { $('#status').textContent = t; },
+  onUser: u => add('user', u.text || `🎤 ${u.audioSeconds.toFixed(1)} s`),
+  onInterrupted: () => add('note', 'interrupted'),
+  onTurn: () => { const b = add('bot', ''); return {
+    text: d => { b.textContent += d; $('#log').scrollTop = $('#log').scrollHeight; },
+    done: ev => { const m = document.createElement('div'); m.className = 'meta';
+      m.textContent = `first sound ${ev.firstAudio == null ? '–' : ev.firstAudio.toFixed(1) + ' s'}`; b.appendChild(m); } }; },
+});
+(function glow() { const l = dx.outputLevel();                 // the orb swells with the voice
+  $('#orb').style.boxShadow = l > 0.02 ? `0 0 0 ${Math.round(l * 26)}px color-mix(in srgb, var(--ok) 25%, transparent)` : '';
+  requestAnimationFrame(glow); })();
+$('#talk').addEventListener('click', async () => {
+  if (!dx.micOn) { try { await dx.start(); $('#talk').textContent = $('#handsfree').checked ? 'Mute' : 'Hold to talk'; }
+    catch (e) { $('#status').textContent = 'Microphone blocked: ' + e.message; } }
+  else if ($('#handsfree').checked) { dx.stop(); $('#talk').textContent = 'Start'; } });
+$('#talk').addEventListener('pointerdown', e => { if (dx.micOn && !$('#handsfree').checked) { e.preventDefault(); dx.pttDown(); } });
+$('#talk').addEventListener('pointerup', () => dx.pttUp());
+$('#handsfree').addEventListener('change', e => { dx.setHandsfree(e.target.checked);
+  if (dx.micOn) $('#talk').textContent = e.target.checked ? 'Mute' : 'Hold to talk'; });
+$('#sens').addEventListener('change', e => dx.setSensitivity(e.target.value));
+$('#typed').addEventListener('submit', e => { e.preventDefault(); const t = $('#txt').value.trim(); if (!t) return; $('#txt').value = ''; dx.sendText(t); });
+$('#reset').addEventListener('click', async () => { dx.stopPlayback(); $('#log').innerHTML = '';
+  await fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session }) }); });
+</script>
+</body>
+</html>

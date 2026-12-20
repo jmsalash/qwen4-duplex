@@ -1,0 +1,82 @@
+[
+ {
+  "i": 0,
+  "ref": "Hi! I'm Clip, your local assistant. What can I do for you today?",
+  "hyp": "Hi, I'm clip your local assistant. What can I do for you today?",
+  "wer": 0.0,
+  "gen_s": 6.66,
+  "audio_s": 4.0
+ },
+ {
+  "i": 1,
+  "ref": "Sure, I've added the dentist appointment to your calendar for Thursday at ten thirty.",
+  "hyp": "Sure, I've added the dentist appointment to your calendar for Thursday at 10.30.",
+  "wer": 0.143,
+  "gen_s": 8.4,
+  "audio_s": 4.64
+ },
+ {
+  "i": 2,
+  "ref": "The weather in Paris tomorrow looks mild, around eighteen degrees with a chance of rain in the afternoon.",
+  "hyp": "The weather in Paris tomorrow looks mild, around 18 degrees with a chance of rain in the afternoon.",
+  "wer": 0.056,
+  "gen_s": 12.34,
+  "audio_s": 6.32
+ },
+ {
+  "i": 3,
+  "ref": "I found three flights under two hundred euros. The cheapest one leaves at seven fifteen in the morning.",
+  "hyp": "I found three flights under 200 euros. The cheapest one leaves at 7.15 in the morning.",
+  "wer": 0.222,
+  "gen_s": 11.23,
+  "audio_s": 6.16
+ },
+ {
+  "i": 4,
+  "ref": "Give me a second while I check your email for anything from the university.",
+  "hyp": "Give me a second while I check your email for anything from the university.",
+  "wer": 0.0,
+  "gen_s": 6.13,
+  "audio_s": 4.0
+ },
+ {
+  "i": 5,
+  "ref": "Done! The report is saved as a PDF, and I've sent you a copy on Telegram.",
+  "hyp": "Done, the report is saved as a PDF, and I've sent you a copy on Telegram.",
+  "wer": 0.0,
+  "gen_s": 8.93,
+  "audio_s": 5.04
+ },
+ {
+  "i": 6,
+  "ref": "Hmm, that website is asking for a payment, so I'll stop here and let you confirm it yourself.",
+  "hyp": "Hmm, that website is asking for a payment, so I'll stop here and let you confirm it yourself.",
+  "wer": 0.0,
+  "gen_s": 10.55,
+  "audio_s": 6.32
+ },
+ {
+  "i": 7,
+  "ref": "By the way, the price of the headphones you were watching dropped to seventy nine euros.",
+  "hyp": "By the way, the price of the headphones you were watching dropped to 79 euros.",
+  "wer": 0.125,
+  "gen_s": 6.91,
+  "audio_s": 4.48
+ },
+ {
+  "i": 8,
+  "ref": "Quantum computers use qubits, which can be in a superposition of zero and one at the same time.",
+  "hyp": "Quantum computers use qubits, which can be in a superposition of 0 and 1 at the same time.",
+  "wer": 0.111,
+  "gen_s": 9.1,
+  "audio_s": 5.76
+ },
+ {
+  "i": 9,
+  "ref": "Sorry, I didn't catch that. Could you say it again?",
+  "hyp": "Sorry, I didn't catch that. Could you say it again?",
+  "wer": 0.0,
+  "gen_s": 5.1,
+  "audio_s": 3.04
+ }
+]

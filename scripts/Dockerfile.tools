@@ -1,0 +1,6 @@
+# Model preparation tools (CPU only): llama.cpp's HF -> GGUF converter, gguf-py and the Hugging Face downloader.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
+      torch==2.11.0 numpy sentencepiece "transformers>=4.57" safetensors protobuf "huggingface_hub[cli]" tiktoken
+ENV GGUF_PY=/llama.cpp/gguf-py
+WORKDIR /llama.cpp

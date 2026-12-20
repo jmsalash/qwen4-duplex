@@ -1,0 +1,141 @@
+{
+ "clips": [
+  {
+   "ttft_s": 0.441,
+   "total_s": 1.074,
+   "text": "I don't have access to your calendar or appointment details. You might want to check your phone's calendar app or call your dentist's office to confirm.",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 24,
+    "prompt_ms": 433.682,
+    "prompt_per_token_ms": 18.070083333333333,
+    "prompt_per_second": 55.34008789850627,
+    "predicted_n": 32,
+    "predicted_ms": 633.156,
+    "predicted_per_token_ms": 20.424387096774193,
+    "predicted_per_second": 48.96107752275901,
+    "draft_n": 26,
+    "draft_n_accepted": 18
+   },
+   "clip": "q0.wav"
+  },
+  {
+   "ttft_s": 0.391,
+   "total_s": 0.774,
+   "text": "Of course! I'll remind you to call your sister at six. Don't worry, I've got it!",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 25,
+    "prompt_ms": 364.047,
+    "prompt_per_token_ms": 14.56188,
+    "prompt_per_second": 68.67245163399231,
+    "predicted_n": 24,
+    "predicted_ms": 382.857,
+    "predicted_per_token_ms": 16.64595652173913,
+    "predicted_per_second": 60.07464928158555,
+    "draft_n": 16,
+    "draft_n_accepted": 15
+   },
+   "clip": "q1.wav"
+  },
+  {
+   "ttft_s": 0.381,
+   "total_s": 0.836,
+   "text": "The capital of Australia is Canberra. It's located in the Australian Capital Territory, between Sydney and Melbourne.",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 22,
+    "prompt_ms": 355.656,
+    "prompt_per_token_ms": 16.16618181818182,
+    "prompt_per_second": 61.857525249117124,
+    "predicted_n": 22,
+    "predicted_ms": 454.279,
+    "predicted_per_token_ms": 21.63233333333333,
+    "predicted_per_second": 46.227098325038135,
+    "draft_n": 18,
+    "draft_n_accepted": 12
+   },
+   "clip": "q2.wav"
+  },
+  {
+   "ttft_s": 0.365,
+   "total_s": 1.255,
+   "text": "A hard-boiled egg takes about 9 to 12 minutes, depending on how firm you like the yolk. A softer, runny yolk is ready in around 6 minutes.",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 21,
+    "prompt_ms": 359.825,
+    "prompt_per_token_ms": 17.13452380952381,
+    "prompt_per_second": 58.361703605919544,
+    "predicted_n": 41,
+    "predicted_ms": 889.008,
+    "predicted_per_token_ms": 22.2252,
+    "predicted_per_second": 44.99397080791174,
+    "draft_n": 36,
+    "draft_n_accepted": 23
+   },
+   "clip": "q3.wav"
+  },
+  {
+   "ttft_s": 0.392,
+   "total_s": 1.143,
+   "text": "I'd love to help, but I don't have access to flight booking systems. Try checking Google Flights, Skyscanner, or Kayak for the best deals to Paris!",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 25,
+    "prompt_ms": 370.676,
+    "prompt_per_token_ms": 14.82704,
+    "prompt_per_second": 67.4443449265666,
+    "predicted_n": 39,
+    "predicted_ms": 752.126,
+    "predicted_per_token_ms": 19.79278947368421,
+    "predicted_per_second": 50.52344952840349,
+    "draft_n": 32,
+    "draft_n_accepted": 22
+   },
+   "clip": "q4.wav"
+  },
+  {
+   "ttft_s": 0.37,
+   "total_s": 1.03,
+   "text": "Octopuses have three hearts and blue blood, and the funny part is that two of those hearts stop beating when they swim, so they actually prefer to crawl!",
+   "timings": {
+    "cache_n": 38,
+    "prompt_n": 23,
+    "prompt_ms": 345.692,
+    "prompt_per_token_ms": 15.030086956521739,
+    "prompt_per_second": 66.53321453779665,
+    "predicted_n": 34,
+    "predicted_ms": 660.887,
+    "predicted_per_token_ms": 20.026878787878786,
+    "predicted_per_second": 49.9328932177513,
+    "draft_n": 28,
+    "draft_n_accepted": 20
+   },
+   "clip": "q5.wav"
+  }
+ ],
+ "long": {
+  "ttft_s": 0.308,
+  "total_s": 5.152,
+  "text": "A bicycle gear system lets you match your pedaling effort to different riding conditions. At its core, it works by changing the ratio between the chainring at the pedals and the cogs on the rear wheel. When you shift gears, a mechanism moves the chain onto a larger or smaller cog. A lower gear, meaning a smaller rear cog or larger front chainring, makes pedaling harder but covers more distance per turn, ideal for speed on flat ground. A higher gear, with a larger rear cog, makes pedaling easier but with less speed, perfect for climbing hills. On modern bikes, derailleurs guide the chain between cogs using cables and springs triggered by shifters on your handlebars. Internal hub gears hide the mechanism inside the rear wheel for a cleaner, lower-maintenance setup. By adjusting gears, you keep your cadence, the speed of your pedaling, in an efficient range regardless of terrain. This simple but clever system is one of the reasons bicycles remain such an efficient machine.",
+  "timings": {
+   "cache_n": 38,
+   "prompt_n": 26,
+   "prompt_ms": 289.634,
+   "prompt_per_token_ms": 11.13976923076923,
+   "prompt_per_second": 89.7684664093304,
+   "predicted_n": 203,
+   "predicted_ms": 4843.599,
+   "predicted_per_token_ms": 23.97821287128713,
+   "predicted_per_second": 41.704525911414215,
+   "draft_n": 208,
+   "draft_n_accepted": 98
+  }
+ },
+ "summary": {
+  "ttft_mean_s": 0.39,
+  "ttft_max_s": 0.441,
+  "decode_tok_s_long": 41.704525911414215
+ }
+}

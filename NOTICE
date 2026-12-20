@@ -1,0 +1,23 @@
+qwen4-duplex
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains:
+
+- patches/0001-*.patch and patches/0002-*.patch: derived from the llama.cpp patches published with
+  qwen4-35b-a3b-ultravox-0.6 by Ian Blenke (https://github.com/ianblenke/qwen4-35b-a3b-ultravox-0.6,
+  Apache-2.0 per https://huggingface.co/ianblenke/qwen4-35b-a3b-ultravox-0.6), rebased onto llama.cpp
+  commit 3be4d10d9. The patches modify llama.cpp (https://github.com/ggml-org/llama.cpp, MIT License,
+  Copyright (c) 2023-2026 The ggml authors); only the patch hunks are included here.
+
+Not included, downloaded by the build or by scripts/get_models.sh, each under its own licence:
+
+- llama.cpp source (MIT)
+- Qwen4-35B-A3B GGUF and vision projector, unsloth/Qwen4-35B-A3B-GGUF (Apache-2.0), from Qwen/Qwen4-35B-A3B
+- Ultravox audio projector, ianblenke/qwen4-35b-a3b-ultravox-0.6 (Apache-2.0), built on Ultravox
+  (fixie-ai, MIT) and the Whisper large-v3-turbo encoder (OpenAI, MIT)
+- Qwen/Qwen3-TTS-12Hz-0.6B-Base (Apache-2.0)
+- Silero VAD v6 (MIT), via SYSTRAN/faster-whisper v1.2.1 (MIT)
+- onnxruntime-web 1.22.0 (MIT, Copyright (c) Microsoft Corporation)
+
+Research code under research/mouth uses, when run: LibriTTS-R (CC BY 4.0), UltraChat 200k (MIT),
+Qwen3-TTS-12Hz-1.7B-VoiceDesign and Qwen3-TTS-Tokenizer-12Hz (Apache-2.0), faster-whisper (MIT).

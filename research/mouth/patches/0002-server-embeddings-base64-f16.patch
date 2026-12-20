@@ -1,0 +1,43 @@
+From: qwen4-duplex
+Subject: [PATCH] server: optional base64 F16 per-token embeddings
+
+With LLAMA_EMBD_B64_F16 set, per-token embeddings are returned as one base64 string of F16 rows; writing millions
+of floats as JSON text is about 10x slower than computing them.
+---
+diff --git a/tools/server/server-task.cpp b/tools/server/server-task.cpp
+index e72d40676..ba1a56cbb 100644
+--- a/tools/server/server-task.cpp
++++ b/tools/server/server-task.cpp
+@@ -9,6 +9,9 @@
+ #include "sampling.h"
+ #include "speculative.h"
+ #include "server-common.h"
++#include "base64.hpp"
++#include "ggml.h"
++#include <cstdlib>
+ 
+ #include <cmath>
+ #include <sstream>
+@@ -1578,6 +1581,22 @@ json server_task_result_embd::to_json() {
+ }
+ 
+ json server_task_result_embd::to_json_non_oaicompat() {
++    // with LLAMA_EMBD_B64_F16 set, per-token embeddings go out as one base64 string of F16 rows
++    // (writing millions of floats as JSON text is ~10x slower than computing them)
++    static const bool b64_f16 = std::getenv("LLAMA_EMBD_B64_F16") != nullptr;
++    if (b64_f16 && !embedding.empty()) {
++        const size_t n = embedding[0].size();
++        std::vector<ggml_fp16_t> buf(embedding.size() * n);
++        for (size_t r = 0; r < embedding.size(); r++) {
++            ggml_fp32_to_fp16_row(embedding[r].data(), buf.data() + r * n, (int64_t) n);
++        }
++        return json {
++            {"index",            index},
++            {"n_rows",           embedding.size()},
++            {"n_embd",           n},
++            {"embedding_f16_b64", base64::encode((const char *) buf.data(), buf.size() * sizeof(ggml_fp16_t))},
++        };
++    }
+     return json {
+         {"index",     index},
+         {"embedding", embedding},
