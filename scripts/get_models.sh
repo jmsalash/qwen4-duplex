@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 M=$PWD/models; mkdir -p $M/hf
 [ -d build/llama.cpp ] || { echo "run scripts/build_llama.sh first (it fetches llama.cpp)"; exit 1; }
 docker build -q -t qwen4-duplex-tools -f scripts/Dockerfile.tools scripts >/dev/null
-run() { docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HOME=/models/hf/.cache \
+run() { docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e USER=duplex -e LOGNAME=duplex -e HF_HOME=/models/hf/.cache \
           -v $PWD/build/llama.cpp:/llama.cpp:ro -v $PWD/scripts:/scripts:ro -v $M:/models qwen4-duplex-tools "$@"; }
 
 echo "== brain: Qwen4-35B-A3B (36 GB)"
