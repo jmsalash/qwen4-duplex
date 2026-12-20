@@ -19,6 +19,7 @@ case "${1:-}" in
     docker image inspect $NAME >/dev/null 2>&1 || { echo "== building the image (first time only)"; $0 build; }
     ready=1; for f in "${MODELS[@]}"; do [ -f "models/$f" ] || ready=0; done
     [ $ready = 1 ] || { echo "== downloading and preparing the models (first time only)"; scripts/get_models.sh; }
+    for f in "${MODELS[@]}"; do [ -s "models/$f" ] || { echo "models/$f is missing: ./duplex.sh models"; exit 1; }; done
     TLS=(); [ -f certs/cert.pem ] && TLS=(-v "$PWD/certs:/certs:ro" -e DUPLEX_CERT=/certs/cert.pem -e DUPLEX_KEY=/certs/key.pem)
     docker rm -f $NAME >/dev/null 2>&1 || true
     docker run -d --name $NAME --gpus all --restart unless-stopped -p 8443:8443 \
@@ -26,7 +27,9 @@ case "${1:-}" in
     echo -n "loading the models"
     for i in $(seq 400); do                       # up to 20 min (the first load reads 36 GB from disk)
       docker exec $NAME curl -sf 127.0.0.1:8090/health >/dev/null 2>&1 && break
-      docker ps -q -f name=^$NAME$ | grep -q . || { echo; docker logs --tail 40 $NAME; exit 1; }
+      # a part that can't start stops the container; don't let Docker's restart policy loop on it
+      if [ "$(docker inspect -f '{{.RestartCount}} {{.State.Running}}' $NAME)" != "0 true" ]; then
+        echo; docker logs --tail 40 $NAME; docker rm -f $NAME >/dev/null; echo "failed to start (log above)"; exit 1; fi
       [ $i = 400 ] && { echo; echo "not ready after 20 min: ./duplex.sh logs"; exit 1; }
       echo -n .; sleep 3; done
     echo; if [ -f certs/cert.pem ]; then echo "ready: https://$(hostname -I | awk '{print $1}'):8443"
