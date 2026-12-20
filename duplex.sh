@@ -17,8 +17,10 @@ case "${1:-}" in
     docker run -d --name $NAME --gpus all --restart unless-stopped -p 8443:8443 \
       -e LLM_CTX -e CACHE_RAM -e DUPLEX_VOICE=/models/voice.wav "${TLS[@]}" -v "$PWD/models:/models:ro" $NAME >/dev/null
     echo -n "loading the models"
-    until docker exec $NAME curl -sf 127.0.0.1:8090/health >/dev/null 2>&1; do
+    for i in $(seq 400); do                       # up to 20 min (the first load reads 36 GB from disk)
+      docker exec $NAME curl -sf 127.0.0.1:8090/health >/dev/null 2>&1 && break
       docker ps -q -f name=^$NAME$ | grep -q . || { echo; docker logs --tail 40 $NAME; exit 1; }
+      [ $i = 400 ] && { echo; echo "not ready after 20 min: ./duplex.sh logs"; exit 1; }
       echo -n .; sleep 3; done
     echo; echo "ready: $([ -f certs/cert.pem ] && echo https || echo http)://$(hostname -I | awk '{print $1}'):8443" ;;
   down)   docker rm -f $NAME ;;

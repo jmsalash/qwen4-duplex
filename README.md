@@ -6,7 +6,7 @@ You can interrupt it at any time.
 - **No speech recognizer in between.** Your audio goes straight into Qwen4 through an Ultravox audio projector, so the
   model that answers is the one that heard you. It still sees images, and it can call tools from a spoken request.
 - **Speaks while it thinks.** Each finished sentence of Qwen4's reply is spoken by Qwen3-TTS while Qwen4 keeps
-  writing. The first sound comes 0.8–1.7 s after the end of your sentence is detected.
+  writing. The first sound comes 0.8–1.9 s after the end of your sentence is detected.
 - **Barge-in.** Speech detection runs in the browser. When you talk over the assistant, its voice is lowered at once
   and stops if you keep going. Qwen4 learns that it was cut off, and where.
 - **Plain llama.cpp underneath.** Brain and mouth are both `llama-server` processes. The only changes are two small
@@ -59,7 +59,7 @@ Two settings matter:
 The [unsloth UD-Q4_K_XL GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) (36 GB), unchanged. With
 `--fit on`, llama.cpp keeps what fits on the GPU and runs the rest of the experts from system RAM. Qwen4's own
 multi-token-prediction head drafts 2 tokens ahead (`--spec-type draft-mtp`). Since only ~3B parameters are active,
-it decodes at 45–60 tokens/s next to the mouth on an RTX 5080, and speech needs about 5.
+it decodes at 34–51 tokens/s on an RTX 5080 while the mouth is speaking, and speech needs about 5.
 
 Qwen4 is a hybrid recurrent model, which matters for latency. llama.cpp can only reuse a cached prompt from a saved
 state checkpoint, so any change early in the conversation means re-reading all of it. The server keeps the prefix
@@ -114,11 +114,12 @@ RTX 5080 (16 GB), Qwen4 UD-Q4_K_XL with the rest of the experts in system RAM:
 | | |
 |---|---|
 | Ears: LibriSpeech test-clean, first 10 utterances | WER 3.14% (Whisper normalizer), matching the projector's published figure |
-| Spoken question → first Qwen4 token (including the Whisper encoder) | 0.39 s average, 0.44 s max |
-| Qwen4 decode next to the mouth | 45–60 tokens/s |
+| Spoken question → first Qwen4 token (including the Whisper encoder), in a conversation | 0.44–0.46 s |
+| Qwen4 decode while the mouth speaks | 34–51 tokens/s |
 | Mouth speed | 5× faster than real time |
-| End of speech detected → first sound | 0.8–1.7 s (detection itself waits for 1 s of silence) |
-| VRAM, everything | about 14.6 GB |
+| End of speech detected → first sound | 0.84–1.87 s (the first turn after a start: 2.7 s; detection itself waits for 1 s of silence) |
+| Prompt per follow-up turn | about 31 tokens: only the new audio is read, the history comes from the cache |
+| VRAM, everything | 14.7 GB |
 
 The WER sample is small: it checks that the ported patches reproduce the published numbers, not the projector's
 accuracy. The [projector's model card](https://huggingface.co/ianblenke/qwen4-35b-a3b-ultravox-0.6) has the full

@@ -1,4 +1,7 @@
 #!/bin/bash
+for f in /models/qwen4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf /models/mmproj-qwen4-vision-ultravox-f16.gguf; do
+  [ -r "$f" ] || { echo "missing $f (run ./duplex.sh models)"; exit 1; }
+done
 # The brain: Qwen4-35B-A3B with the merged vision + Ultravox mmproj (sees and hears in the same pass).
 # The mouth loads first so --fit sees how much GPU memory is really left; the rest of the experts go to RAM.
 #   --checkpoint-min-step 256 / --cache-ram: Qwen4 is hybrid recurrent, so a reused prompt needs saved state
