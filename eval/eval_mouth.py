@@ -3,6 +3,7 @@
 transcribe them with faster-whisper, report WER and timing. Same voice reference + seed for all
 servers, so the baseline (original Qwen3-TTS) and qwen4-mouth variants are comparable.
 
+Needs: pip install faster-whisper requests soundfile numpy torch
 Usage: eval_mouth.py --server base=http://127.0.0.1:8091 --server v0=http://127.0.0.1:8092 \
                      --speaker ref.wav --speaker-text "..." --out DIR
 """

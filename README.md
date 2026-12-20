@@ -140,15 +140,22 @@ You need Linux, an NVIDIA GPU with 16 GB, Docker with the NVIDIA container toolk
 60 GB of disk.
 
 ```bash
-./duplex.sh build        # llama.cpp at a pinned commit + patches/, then the qwen4-duplex image
-./duplex.sh models       # downloads and prepares models/ (about 42 GB)
-cp my-voice.wav models/voice.wav
+git clone https://github.com/jmsalash/qwen4-duplex && cd qwen4-duplex
 ./duplex.sh up           # → http://localhost:8443
 ```
 
-**The voice.** `models/voice.wav` is the voice the assistant speaks with: any clean recording of one person, a few
-seconds long, any sample rate. Only use a voice you have the right to use, such as your own or one from a TTS model
-whose licence allows it. No voice ships with this repository.
+The first `up` does everything else unattended, about an hour on a fast connection, and every later `up` takes about
+2 minutes:
+1. It builds llama.cpp at a pinned commit with `patches/`, then the qwen4-duplex image (20–40 min).
+2. It downloads the models from their original repositories and prepares them in `models/` (about 42 GB): the merged
+   vision and audio projector, and Qwen3-TTS converted to GGUF. All of this runs in Docker, so nothing else is
+   installed.
+
+**The voice.** By default the assistant speaks with the voice of one
+[LibriTTS-R](https://www.openslr.org/141/) recording (CC BY 4.0, speaker 84), fetched during setup. To use another
+voice, replace `models/voice.wav` with a clean recording of one person, a few seconds long, at any sample rate, and run
+`./duplex.sh up` again. Only use a voice you have the right to use, such as your own or one from a TTS model whose
+licence allows it.
 
 **From another device.** Browsers only give a page the microphone on `https://` or on `localhost`. Run
 `scripts/make_cert.sh` (self-signed, for this PC's address) before `./duplex.sh up`, open `https://<this-pc>:8443`,
@@ -215,10 +222,10 @@ This project's own code is Apache-2.0 (`LICENSE`). It builds on:
   [Ultravox](https://github.com/fixie-ai/ultravox) by Fixie.ai (MIT) and the Whisper encoder by OpenAI (MIT).
 - **[Silero VAD](https://github.com/snakers4/silero-vad)** (MIT) and
   **[onnxruntime-web](https://github.com/microsoft/onnxruntime)** (MIT), downloaded when the image is built.
+- **[LibriTTS-R](https://www.openslr.org/141/)** (CC BY 4.0): the default voice is one of its recordings (speaker
+  84, utterance 84_121550_000064_000000), fetched during setup.
 
-See `NOTICE` for details.
-
-The research experiments also used [LibriTTS-R](https://www.openslr.org/141/) (CC BY 4.0),
+See `NOTICE` for details. The research experiments also used LibriTTS-R,
 [UltraChat 200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k) (MIT) and
 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT).
 

@@ -18,6 +18,8 @@ Not included, downloaded by the build or by scripts/get_models.sh, each under it
 - Qwen/Qwen3-TTS-12Hz-0.6B-Base (Apache-2.0)
 - Silero VAD v6 (MIT), via SYSTRAN/faster-whisper v1.2.1 (MIT)
 - onnxruntime-web 1.22.0 (MIT, Copyright (c) Microsoft Corporation)
+- the default voice: LibriTTS-R utterance 84_121550_000064_000000 (CC BY 4.0, Koizumi et al., 2023; from
+  LibriTTS and LibriSpeech, read from public-domain LibriVox recordings), via mythicinfinity/libritts_r
 
 Research code under research/mouth uses, when run: LibriTTS-R (CC BY 4.0), UltraChat 200k (MIT),
 Qwen3-TTS-12Hz-1.7B-VoiceDesign and Qwen3-TTS-Tokenizer-12Hz (Apache-2.0), faster-whisper (MIT).
