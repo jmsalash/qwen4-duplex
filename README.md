@@ -144,9 +144,10 @@ git clone https://github.com/jmsalash/qwen4-duplex && cd qwen4-duplex
 ./duplex.sh up           # → http://localhost:8443
 ```
 
-The first `up` does everything else unattended, about an hour on a fast connection, and every later `up` takes about
-2 minutes:
-1. It builds llama.cpp at a pinned commit with `patches/`, then the qwen4-duplex image (20–40 min).
+The first `up` does everything else unattended. On our 24-core PC that took about 45 minutes, 30 of them for the
+36 GB download, so it depends mostly on your connection. Later `up`s take between 20 seconds and a few minutes, while
+the models load:
+1. It builds llama.cpp at a pinned commit with `patches/`, then the qwen4-duplex image (15–40 min, depending on the CPU).
 2. It downloads the models from their original repositories and prepares them in `models/` (about 42 GB): the merged
    vision and audio projector, and Qwen3-TTS converted to GGUF. All of this runs in Docker, so nothing else is
    installed.

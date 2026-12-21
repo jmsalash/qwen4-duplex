@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qwen4-duplex
 #   ./duplex.sh up         start it at http://localhost:8443 (https://<this-pc>:8443 with certs/). The first time it
-#                          also builds the image (20-40 min) and downloads the models (~42 GB): leave it running.
+#                          also builds the image and downloads the models (~42 GB), unattended: leave it running.
 #   ./duplex.sh down | logs | status
 #   ./duplex.sh build      rebuild the image          ./duplex.sh models   fetch/prepare models again if missing
 set -euo pipefail
