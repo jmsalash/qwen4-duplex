@@ -14,9 +14,11 @@ docker build -q -t qwen4-duplex-tools -f scripts/Dockerfile.tools scripts >/dev/
 run() { docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e USER=duplex -e LOGNAME=duplex -e HF_HOME=/models/hf/.cache \
           -v $PWD/build/llama.cpp:/llama.cpp:ro -v $PWD/scripts:/scripts:ro -v $M:/models qwen4-duplex-tools "$@"; }
 
-echo "== brain: Qwen4-35B-A3B (36 GB)"
-# (patterns only: given a file name, hf download ignores --include)
-run hf download unsloth/Qwen4-35B-A3B-GGUF --include 'UD-Q4_K_XL/*' --include mmproj-F16.gguf --local-dir /models/qwen4
+if [ ! -s $M/qwen4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf ] || [ ! -s $M/qwen4/mmproj-F16.gguf ]; then
+  echo "== brain: Qwen4-35B-A3B (36 GB)"
+  # (patterns only: given a file name, hf download ignores --include)
+  run hf download unsloth/Qwen4-35B-A3B-GGUF --include 'UD-Q4_K_XL/*' --include mmproj-F16.gguf --local-dir /models/qwen4
+fi
 if [ ! -f $M/mmproj-qwen4-vision-ultravox-f16.gguf ]; then
   echo "== ears: Ultravox projector"
   run hf download ianblenke/qwen4-35b-a3b-ultravox-0.6 mmproj-qwen4-35b-a3b-ultravox-0.6-f16.gguf SHA256SUMS --local-dir /models/ultravox
